@@ -19,14 +19,15 @@
 main {
   background-color: #15151e;
   min-height: calc(100vh - 58px);
+  padding: 25px;
 }
 
 .card {
   color: white;
-  border-radius: 2%;
-  margin-top: 25px;
+  border-radius: 5%;
   padding: 15px;
   background-color: #1f1f2b;
+  margin-bottom: 15px;
 }
 
 .history {
