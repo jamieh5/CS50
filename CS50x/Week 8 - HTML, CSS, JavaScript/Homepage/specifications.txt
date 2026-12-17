@@ -1,0 +1,6 @@
+HTML Tags: <main>, <div>, <ol>, <li>, <h2>, <p>, <nav>, <img>, <span>, <a>
+CSS Properties: padding, margin, background-color, font-family, color, text-decoration, font-size, font-weight
+
+Bootstrap: I mainly use Bootstrap for the navbar and to center elements using flexbox classes
+
+JavaScript: I made an API call to a free API and used it to display what the next race will be.

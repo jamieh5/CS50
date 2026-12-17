@@ -17,6 +17,9 @@ async function getData() {
 
 async function updateText() {
   nextRace = await getData();
+  if (nextRace == undefined) {
+    nextRace = "Season Break";
+  }
   document.querySelector(".next-race").textContent = `Next Race: ${nextRace}`;
 }
 
