@@ -80,11 +80,22 @@ def sample_pagerank(corpus, damping_factor, n):
     for key in corpus:
         rank_dict[key] = 0
 
+    # Randomizing the starting page
     first_page = random.choice(list(rank_dict))
+    rank_dict[first_page] += 1
+    current_page = first_page
 
-    for count in range(n - 1):
-        ...
+    # Calculating the visits of a random pages
+    for _ in range(n - 1):
+        current_corpus = transition_model(corpus, current_page, damping_factor)
+        random_page = random.choices(list(current_corpus.keys()), weights=list(current_corpus.values()))[0]
+        rank_dict[random_page] += 1
+        current_page = random_page
 
+    for key in rank_dict:
+        rank_dict[key] /= n
+
+    return rank_dict
 
 def iterate_pagerank(corpus, damping_factor):
     """
