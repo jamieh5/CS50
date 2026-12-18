@@ -49,14 +49,6 @@ def crawl(directory):
 
 
 def transition_model(corpus, page, damping_factor):
-    """
-    Return a probability distribution over which page to visit next,
-    given a current page.
-
-    With probability `damping_factor`, choose a link at random
-    linked to by `page`. With probability `1 - damping_factor`, choose
-    a link at random chosen from all pages in the corpus.
-    """
     dict_probality = {}
 
     # Adding every file into the new dict and given them a probality of 0
@@ -82,15 +74,16 @@ def transition_model(corpus, page, damping_factor):
     return dict_probality
 
 def sample_pagerank(corpus, damping_factor, n):
-    """
-    Return PageRank values for each page by sampling `n` pages
-    according to transition model, starting with a page at random.
 
-    Return a dictionary where keys are page names, and values are
-    their estimated PageRank value (a value between 0 and 1). All
-    PageRank values should sum to 1.
-    """
-    raise NotImplementedError
+    # Creating a new dict with every page in corpus and setting the initial value to 0
+    rank_dict = {}
+    for key in corpus:
+        rank_dict[key] = 0
+
+    first_page = random.choice(list(rank_dict))
+
+    for count in range(n - 1):
+        ...
 
 
 def iterate_pagerank(corpus, damping_factor):
